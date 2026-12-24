@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* sAIve me Brand Palette */
+  --color-brand-blue: #185ADB;
+  --color-brand-blue-hover: #1348B5;
+  --color-brand-blue-dark: #0F3B94;
+  --color-brand-light: #EAF2FF;
+  --color-brand-emergency: #E53945;
+  --color-brand-emergency-hover: #C92A35;
+  --color-brand-navy: #17233A;
+  --color-brand-navy-muted: #243452;
+
+  /* Neutral Cool Surfaces */
+  --color-surface-canvas: #FFFFFF;
+  --color-surface-subtle: #F7F9FC;
+  --color-surface-border: #E2E8F0;
+  --color-text-primary: #17233A;
+  --color-text-secondary: #4B5B73;
+  --color-text-muted: #64748B;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "sAIve me",
+  "description": "AI-powered personal safety platform for students in Nigerian tertiary institutions. Foundational architecture, design system, public website, student portal shell, admin portal shell, and Supabase readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
