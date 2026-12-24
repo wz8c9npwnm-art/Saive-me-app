@@ -1,8 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PUBLIC_NAV_LINKS, type AppRoute } from '../../app/routes';
-import { useAuth } from '../../contexts/AuthContext';
-import { ADMIN_PORTAL_ROLES } from '../../types/domain';
 import { BrandMark } from '../shared/BrandMark';
 import { Button } from '../shared/Button';
 
@@ -13,8 +11,8 @@ interface PublicLayoutProps {
 }
 
 /**
- * Public website shell enforcing the 3-zone Top Bar Contract:
- * [Brand wordmark] — [5 single-line nav links] — [1 primary CTA]
+ * Informational website shell enforcing the 3-zone Top Bar Contract:
+ * [Brand wordmark] — [Concise single-line nav links] — [1 primary CTA]
  */
 export function PublicLayout({
   currentRoute,
@@ -22,10 +20,6 @@ export function PublicLayout({
   children,
 }: PublicLayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, role } = useAuth();
-
-  const portalTarget: AppRoute =
-    role && ADMIN_PORTAL_ROLES.includes(role) ? '/admin' : '/student';
 
   const handleNav = (route: AppRoute) => {
     setMobileMenuOpen(false);
@@ -43,7 +37,6 @@ export function PublicLayout({
     <div className="flex min-h-screen flex-col bg-white text-[#17233A]">
       <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Single-element wordmark */}
           <a
             href="/"
             onClick={(e) => {
@@ -56,7 +49,6 @@ export function PublicLayout({
             <BrandMark size="md" />
           </a>
 
-          {/* Zone 2: 5 concise single-line nav links */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-7 md:flex"
@@ -90,18 +82,11 @@ export function PublicLayout({
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action */}
           <div className="flex items-center gap-2 shrink-0">
             <div className="hidden md:block">
-              {user ? (
-                <Button size="sm" onClick={() => handleNav(portalTarget)}>
-                  Open Portal
-                </Button>
-              ) : (
-                <Button size="sm" onClick={() => handleNav('/register')}>
-                  Register
-                </Button>
-              )}
+              <Button size="sm" onClick={() => handleNav('/contact')}>
+                Contact Us
+              </Button>
             </div>
             <button
               type="button"
@@ -119,7 +104,6 @@ export function PublicLayout({
           </div>
         </div>
 
-        {/* Responsive Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="border-t border-[#E2E8F0] bg-white px-4 pb-5 pt-3 md:hidden">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
@@ -143,25 +127,10 @@ export function PublicLayout({
                   </a>
                 );
               })}
-              <div className="mt-3 flex flex-col gap-2 border-t border-[#E2E8F0] pt-3">
-                {user ? (
-                  <Button className="w-full" onClick={() => handleNav(portalTarget)}>
-                    Open Portal
-                  </Button>
-                ) : (
-                  <>
-                    <Button className="w-full" onClick={() => handleNav('/register')}>
-                      Student Registration
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      className="w-full"
-                      onClick={() => handleNav('/login')}
-                    >
-                      Login
-                    </Button>
-                  </>
-                )}
+              <div className="mt-3 border-t border-[#E2E8F0] pt-3">
+                <Button className="w-full" onClick={() => handleNav('/contact')}>
+                  Contact Us
+                </Button>
               </div>
             </nav>
           </div>
@@ -176,7 +145,7 @@ export function PublicLayout({
             <div>
               <BrandMark inverted size="lg" />
               <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
-                A personal safety platform combining emergency assistance, trusted location sharing, and AI guidance for students in Nigerian tertiary institutions.
+                A personal safety initiative focused on helping students in Nigerian tertiary institutions stay informed, supported, and connected.
               </p>
             </div>
 
@@ -195,84 +164,58 @@ export function PublicLayout({
                     Home
                   </a>
                 </li>
-                {PUBLIC_NAV_LINKS.map((item) => (
-                  <li key={item.path}>
-                    <a
-                      href={item.path}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNav(item.path);
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                <li>
+                  <a
+                    href="/about"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNav('/about');
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/how-it-works"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNav('/how-it-works');
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/universities"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNav('/universities');
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Universities
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-white">Access &amp; Previews</h3>
+              <h3 className="text-sm font-semibold text-white">Information</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
                 <li>
                   <a
-                    href="/login"
+                    href="/contact"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNav('/login');
+                      handleNav('/contact');
                     }}
                     className="hover:text-white transition-colors"
                   >
-                    Login
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/register"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNav('/register');
-                    }}
-                    className="hover:text-white transition-colors"
-                  >
-                    Student Registration
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/platform"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNav('/platform');
-                    }}
-                    className="hover:text-white transition-colors"
-                  >
-                    Platform Architecture
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/student"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNav('/student');
-                    }}
-                    className="hover:text-white transition-colors"
-                  >
-                    Student Portal Structure
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/admin"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNav('/admin');
-                    }}
-                    className="hover:text-white transition-colors"
-                  >
-                    Administration Portal Structure
+                    Contact Us
                   </a>
                 </li>
                 <li>
@@ -293,15 +236,21 @@ export function PublicLayout({
             <div>
               <h3 className="text-sm font-semibold text-white">Emergency Reminder</h3>
               <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
-                This foundational build is not yet connected to live emergency services. In an active emergency in Nigeria, call{' '}
-                <span className="font-mono font-medium text-white tabular-nums">112</span> or contact your campus security unit directly.
+                This website is for informational purposes only and is not connected to emergency services. In an active emergency in Nigeria, call{' '}
+                <a
+                  href="tel:112"
+                  className="font-mono font-medium text-white underline underline-offset-4 tabular-nums hover:text-[#EAF2FF]"
+                >
+                  112
+                </a>{' '}
+                or contact your campus security unit directly.
               </p>
             </div>
           </div>
 
           <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {new Date().getFullYear()} sAIve me. Personal safety technology platform.</p>
-            <p>Prepared for Supabase &amp; OpenAI integration</p>
+            <p>&copy; {new Date().getFullYear()} sAIve me. All rights reserved.</p>
+            <p>Personal safety information for Nigerian tertiary institutions</p>
           </div>
         </div>
       </footer>

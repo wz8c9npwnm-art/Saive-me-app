@@ -9,23 +9,23 @@ interface HowItWorksPageProps {
 const STEPS = [
   {
     number: '01',
-    title: 'Institution onboarding & safe zones',
-    body: 'A campus administrator registers the institution in Supabase, verifies official emergency contact lines, maps key safe zones (gates, security posts, health centres), and authorises responder accounts.',
+    title: 'Listening to campus realities',
+    body: 'Every tertiary institution has its own layout, lecture hours, hostel zones, and transport routes. We prioritise understanding those local realities before proposing any safety workflow.',
   },
   {
     number: '02',
-    title: 'Student profile & trusted contacts setup',
-    body: 'Students sign in with their verified email, link their campus affiliation, and add up to five trusted contacts with granular permissions for SOS notifications and location sharing.',
+    title: 'Encouraging everyday preparedness',
+    body: 'Personal safety begins before an urgent moment—saving official campus security contacts, planning lit evening routes, and letting trusted friends or family know when travelling late.',
   },
   {
     number: '03',
-    title: 'Proactive safety guidance with ARIA',
-    body: 'Before heading out for evening lectures, study groups, or off-campus transit, students can request concise personal safety checklists and route awareness tips through the server-side ARIA endpoint.',
+    title: 'Collaborating with institutional stakeholders',
+    body: 'We aim to work alongside student affairs divisions, campus security personnel, and student representatives so any future rollout reflects clear accountability and consent.',
   },
   {
     number: '04',
-    title: 'Opt-in location sharing & emergency escalation',
-    body: 'During higher-risk commutes, students activate a time-boxed share session. In an emergency, the two-step SOS trigger creates an alert record, relays notices via SMS/push once configured, and queues the event for campus responders.',
+    title: 'Keeping official emergency lines front and centre',
+    body: 'No website or digital tool replaces trained emergency responders. In Nigeria, always dial 112 or go directly to the nearest campus security post when urgent assistance is needed.',
   },
 ];
 
@@ -34,9 +34,9 @@ export function HowItWorksPage({ onNavigate }: HowItWorksPageProps) {
     <div className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="End-to-End Flow"
-          title="How sAIve me connects students, contacts, and campus responders."
-          description="This sequence describes the planned operational lifecycle once Supabase authentication, database storage, notification relays, and ARIA server endpoints are enabled."
+          eyebrow="Our Approach"
+          title="How sAIve me approaches personal safety for students."
+          description="A grounded, people-first philosophy built around awareness, institutional collaboration, and official emergency channels."
         />
 
         <ol className="mt-14 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
@@ -46,7 +46,7 @@ export function HowItWorksPage({ onNavigate }: HowItWorksPageProps) {
               className="grid grid-cols-1 gap-4 py-9 sm:grid-cols-12 sm:gap-8"
             >
               <div className="sm:col-span-2">
-                <span className="font-[var(--font-mono)] text-sm font-medium text-[#185ADB] tabular-nums">
+                <span className="font-mono text-sm font-medium text-[#185ADB] tabular-nums">
                   {step.number}
                 </span>
               </div>
@@ -61,11 +61,11 @@ export function HowItWorksPage({ onNavigate }: HowItWorksPageProps) {
         </ol>
 
         <div className="mt-12 flex flex-wrap items-center gap-3">
-          <Button onClick={() => onNavigate('/register')}>
-            Register as a Student
+          <Button onClick={() => onNavigate('/universities')}>
+            Universities Overview
           </Button>
-          <Button variant="secondary" onClick={() => onNavigate('/universities')}>
-            Universities &amp; Pilots
+          <Button variant="secondary" onClick={() => onNavigate('/contact')}>
+            Contact Us
           </Button>
         </div>
       </div>

@@ -10,22 +10,22 @@ const PRINCIPLES = [
   {
     title: 'Student-controlled privacy',
     description:
-      'Location sharing is strictly opt-in, time-boxed, and revocable by the student. Background surveillance without consent is incompatible with sAIve me.',
+      'Personal safety efforts should always respect student autonomy, dignity, and informed consent. This website does not collect personal account information.',
   },
   {
-    title: 'Honesty over illusion',
+    title: 'Honesty and transparency',
     description:
-      'A personal safety product must never pretend an alert was sent or imply an AI model is connected when infrastructure is offline. Every error and state must be transparent.',
+      'We communicate plainly about what sAIve me provides today. We never fabricate institutional partnerships, testimonials, awards, or statistics.',
   },
   {
     title: 'Human response first',
     description:
-      'ARIA supports prevention, situational clarity, and preparation. Active emergencies must always escalate toward trusted humans, campus security, and official responders.',
+      'Digital tools should encourage timely connection with trusted friends, family, campus security, and official emergency responders—never replace them.',
   },
   {
-    title: 'Built for Nigerian context',
+    title: 'Built for Nigerian campus life',
     description:
-      'Designed with lightweight page loads, accessible contrast, and clear mobile navigation suited for diverse devices and campus connectivity conditions.',
+      'Designed around the real routines, lecture schedules, hostel environments, and everyday mobility needs of students across Nigeria.',
   },
 ];
 
@@ -35,8 +35,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="About sAIve me"
-          title="Serious personal safety engineering grounded in trust and clarity."
-          description="sAIve me is built from the ground up to give students in Nigerian tertiary institutions reliable emergency workflows, structured campus coordination, and calm guidance."
+          title="Personal safety built on trust, clarity, and respect for students."
+          description="sAIve me is focused on helping students in Nigerian tertiary institutions think clearly about everyday safety, campus awareness, and staying connected with people they trust."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#E2E8F0] pt-12 md:grid-cols-2">
@@ -54,15 +54,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
         <div className="mt-14 rounded-2xl border border-[#E2E8F0] bg-[#F7F9FC] p-8">
           <h3 className="text-lg font-semibold text-[#17233A]">
-            Planned technology stack
+            Our focus
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-[#4B5B73]">
-            Frontend built with React, TypeScript, and Tailwind CSS. Backend database and authentication prepared for Supabase (PostgreSQL with Row Level Security). ARIA guidance planned via server-side OpenAI API integration, version-controlled on GitHub.
+            This website serves solely as an informational overview of sAIve me. It does not offer account registration or live emergency response services. In any urgent situation in Nigeria, please call 112 or reach your campus security unit directly.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button onClick={() => onNavigate('/register')}>Student Registration</Button>
-            <Button variant="secondary" onClick={() => onNavigate('/universities')}>
-              Universities &amp; Pilots
+            <Button onClick={() => onNavigate('/universities')}>
+              Universities Overview
+            </Button>
+            <Button variant="secondary" onClick={() => onNavigate('/contact')}>
+              Contact Information
             </Button>
           </div>
         </div>

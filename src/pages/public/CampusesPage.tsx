@@ -1,226 +1,119 @@
-import { useState, type FormEvent } from 'react';
+import type { AppRoute } from '../../app/routes';
 import { Button } from '../../components/shared/Button';
-import { IntegrationNotice } from '../../components/shared/IntegrationNotice';
 import { SectionHeader } from '../../components/shared/SectionHeader';
+
+interface CampusesPageProps {
+  onNavigate: (route: AppRoute) => void;
+}
 
 const INSTITUTION_TYPES = [
   {
     type: 'Federal & State Universities',
     detail:
-      'Multi-faculty campuses with hostel complexes, satellite gates, and dedicated campus security divisions.',
+      'Multi-faculty campuses with hostel complexes, satellite gates, evening study spaces, and dedicated campus security divisions.',
   },
   {
     type: 'Polytechnics & Monotechnics',
     detail:
-      'Technical and vocational institutions requiring coordinated evening workshop safety and off-campus transit alerts.',
+      'Technical and vocational institutions with active evening workshops and surrounding off-campus student housing.',
   },
   {
     type: 'Colleges of Education',
     detail:
-      'Student teacher communities spanning main campuses, teaching practice zones, and surrounding hostels.',
+      'Student communities spanning main campuses, teaching practice locations, and daily commuter routes.',
   },
 ];
 
-const PILOT_READINESS = [
+const COLLABORATION_PRINCIPLES = [
   {
     index: '01',
-    title: 'Isolated institution data boundary',
+    title: 'Respect for institutional autonomy',
     detail:
-      'Student profiles, alerts, and safe zones are scoped to each institution via Supabase PostgreSQL Row Level Security.',
+      'We do not claim endorsements or partnerships with any university, polytechnic, or college unless a formal agreement is in place.',
   },
   {
     index: '02',
-    title: 'Authorised campus security directory',
+    title: 'Verified local contacts only',
     detail:
-      'Administrators maintain verified emergency desk phone numbers, gates, health centres, and well-lit walkways.',
+      'Any emergency desk numbers or campus safety guidance shared with students should come directly from official institutional authorities.',
   },
   {
     index: '03',
-    title: 'Transparent rollout before live dispatch',
+    title: 'Transparent stakeholder alignment',
     detail:
-      'No campus alert routing goes live until institutional stakeholders sign off on responder workflows and SMS relays.',
+      'Meaningful campus safety work brings together student affairs, security divisions, management, and student union voices.',
   },
 ];
 
-export function CampusesPage() {
-  const [institution, setInstitution] = useState('');
-  const [contactName, setContactName] = useState('');
-  const [email, setEmail] = useState('');
-  const [role, setRole] = useState('Campus Security / Student Affairs');
-  const [error, setError] = useState<string | null>(null);
-  const [validatedPreview, setValidatedPreview] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setValidatedPreview(false);
-
-    if (!institution.trim() || !contactName.trim() || !email.trim()) {
-      setError('Please complete institution name, contact name, and email address.');
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid institutional email address.');
-      return;
-    }
-
-    setValidatedPreview(true);
-  };
-
+export function CampusesPage({ onNavigate }: CampusesPageProps) {
   return (
     <div className="bg-white py-16 lg:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <SectionHeader
-              eyebrow="For Universities & Colleges"
-              title="Built to adapt to Nigerian tertiary campus environments."
-              description="sAIve me is open to pilot discussions with universities, polytechnics, and colleges of education. We do not list or claim any existing institutional partnerships prior to formal agreement."
-            />
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="For Universities & Colleges"
+          title="Built with Nigerian tertiary campus communities in mind."
+          description="sAIve me welcomes informational conversations with universities, polytechnics, and colleges of education. We do not list or claim any existing institutional partnerships prior to formal agreement."
+        />
 
-            <div className="mt-10 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+        <div className="mt-12 grid grid-cols-1 gap-12 border-t border-[#E2E8F0] pt-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-base font-semibold text-[#17233A]">
+              Institutions we focus on
+            </h2>
+            <div className="mt-4 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
               {INSTITUTION_TYPES.map((item) => (
                 <div key={item.type} className="py-5">
-                  <h2 className="text-base font-semibold text-[#17233A]">
+                  <h3 className="text-base font-semibold text-[#17233A]">
                     {item.type}
-                  </h2>
+                  </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#4B5B73]">
                     {item.detail}
                   </p>
                 </div>
               ))}
             </div>
+          </div>
 
-            <div className="mt-10 space-y-5">
-              <h2 className="text-base font-semibold text-[#17233A]">
-                How campus collaboration is structured
-              </h2>
-              <div className="space-y-4">
-                {PILOT_READINESS.map((item) => (
-                  <div key={item.index} className="flex items-start gap-4">
+          <div className="lg:col-span-6">
+            <h2 className="text-base font-semibold text-[#17233A]">
+              How we approach collaboration
+            </h2>
+            <div className="mt-4 space-y-5">
+              {COLLABORATION_PRINCIPLES.map((item) => (
+                <div
+                  key={item.index}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] p-5"
+                >
+                  <div className="flex items-start gap-3.5">
                     <span className="font-mono text-xs font-medium text-[#185ADB] tabular-nums pt-0.5">
                       {item.index}
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-[#17233A]">{item.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-[#4B5B73]">
+                      <p className="text-sm font-semibold text-[#17233A]">
+                        {item.title}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#4B5B73]">
                         {item.detail}
                       </p>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F7F9FC] p-7 sm:p-8">
-              <h2 className="text-xl font-bold text-[#17233A]">
-                University partnership inquiry
-              </h2>
-              <p className="mt-1.5 text-sm text-[#4B5B73]">
-                Preview of the institutional onboarding inquiry form with client-side validation.
+            <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-white p-6">
+              <h3 className="text-sm font-semibold text-[#17233A]">
+                Interested in a conversation?
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#4B5B73]">
+                Visit our contact page for general guidance on reaching out and reviewing our privacy statement.
               </p>
-
-              <div className="mt-5">
-                <IntegrationNotice
-                  title="Form backend not connected"
-                  description="Submissions are validated locally only and are not transmitted or stored until Supabase is connected."
-                />
-              </div>
-
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-                <div>
-                  <label
-                    htmlFor="inst-name"
-                    className="block text-sm font-medium text-[#17233A]"
-                  >
-                    Institution name
-                  </label>
-                  <input
-                    id="inst-name"
-                    type="text"
-                    value={institution}
-                    onChange={(e) => setInstitution(e.target.value)}
-                    placeholder="Enter university, polytechnic, or college name"
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#17233A] placeholder:text-[#94A3B8] focus:border-[#185ADB] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-sm font-medium text-[#17233A]"
-                  >
-                    Your name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    value={contactName}
-                    onChange={(e) => setContactName(e.target.value)}
-                    placeholder="Full name"
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#17233A] placeholder:text-[#94A3B8] focus:border-[#185ADB] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="inst-email"
-                    className="block text-sm font-medium text-[#17233A]"
-                  >
-                    Institutional email
-                  </label>
-                  <input
-                    id="inst-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@institution.edu.ng"
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#17233A] placeholder:text-[#94A3B8] focus:border-[#185ADB] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="inst-role"
-                    className="block text-sm font-medium text-[#17233A]"
-                  >
-                    Department or role
-                  </label>
-                  <select
-                    id="inst-role"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#17233A] focus:border-[#185ADB] focus:outline-none"
-                  >
-                    <option>Campus Security / Student Affairs</option>
-                    <option>University Management / ICT</option>
-                    <option>Student Union / Safety Committee</option>
-                    <option>Research or Safety Partner</option>
-                  </select>
-                </div>
-
-                {error && (
-                  <p role="alert" className="text-sm font-medium text-[#C92A35]">
-                    {error}
-                  </p>
-                )}
-
-                {validatedPreview && (
-                  <p
-                    role="status"
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#17233A]"
-                  >
-                    Input validation passed for <span className="font-semibold">{institution}</span>. No inquiry was sent because the backend database is not connected yet.
-                  </p>
-                )}
-
-                <Button type="submit" className="w-full">
-                  Validate Inquiry Form
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button onClick={() => onNavigate('/contact')}>Contact Us</Button>
+                <Button variant="secondary" onClick={() => onNavigate('/about')}>
+                  About sAIve me
                 </Button>
-              </form>
+              </div>
             </div>
           </div>
         </div>
